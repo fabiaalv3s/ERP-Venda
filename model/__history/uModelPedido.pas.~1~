@@ -1,0 +1,20 @@
+unit uModelPedido;
+
+interface
+
+type
+  TPedido = record
+    Id: Integer;
+    ClienteId: Integer;
+    DataPedido: TDateTime;
+    Status: string;
+    Total: Currency;
+  end;
+
+const
+  STATUS_RASCUNHO = 'Rascunho';
+  STATUS_FINALIZADO = 'Finalizado';
+
+implementation
+
+end.

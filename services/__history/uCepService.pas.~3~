@@ -1,0 +1,5 @@
+﻿System.Net.HttpClient,
+  System.Net.HttpClientComponent, // 👈 ESSA AQUI É A CHAVE
+  System.Net.URLClient,
+  System.JSON,
+  uLogger;

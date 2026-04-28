@@ -1,0 +1,85 @@
+﻿unit uFrmListaPedidos;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Classes,
+  Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls,
+  Vcl.DBGrids, Vcl.ExtCtrls, Data.DB, Uni, uPedidoService, MemDS, DBAccess,
+  Vcl.Grids, Vcl.Buttons;
+
+type
+  TFrmListaPedidos = class(TForm)
+    PanelBottom: TPanel;
+    dbgLista: TDBGrid;
+    dsLista: TDataSource;
+    qryLista: TUniQuery;
+    dlgSave: TSaveDialog;
+    qryListaId: TIntegerField;
+    qryListaClienteId: TIntegerField;
+    qryListaData: TDateTimeField;
+    qryListaStatus: TStringField;
+    qryListaTotal: TFloatField;
+    qryListaCep: TStringField;
+    qryListaLogradouro: TStringField;
+    qryListaBairro: TStringField;
+    qryListaCidade: TStringField;
+    qryListaUF: TStringField;
+    btnExportar: TBitBtn;
+    Label1: TLabel;
+    procedure FormShow(Sender: TObject);
+    procedure btnExportarClick(Sender: TObject);
+    procedure dbgListaKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+  private
+    FPedidoService: TPedidoService;
+  public
+    class procedure Execute(APedidoService: TPedidoService);
+  end;
+
+implementation
+
+uses
+  uDmConexao,
+  uExcelExport;
+
+{$R *.dfm}
+
+procedure TFrmListaPedidos.dbgListaKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+begin
+//aqui vkreturn
+end;
+
+class procedure TFrmListaPedidos.Execute(APedidoService: TPedidoService);
+var
+  F: TFrmListaPedidos;
+begin
+  F := TFrmListaPedidos.Create(Application);
+  try
+    F.FPedidoService := APedidoService;
+    F.ShowModal;
+  finally
+    F.Free;
+  end;
+end;
+
+procedure TFrmListaPedidos.FormShow(Sender: TObject);
+begin
+  qryLista.Connection := DmConexao.UniConnection;
+  dsLista.DataSet := qryLista;
+  dbgLista.DataSource := dsLista;
+  FPedidoService.CarregarListaPedidos(qryLista);
+end;
+
+procedure TFrmListaPedidos.btnExportarClick(Sender: TObject);
+begin
+  dlgSave.Filter := 'CSV (*.csv)|*.csv';
+  dlgSave.DefaultExt := 'csv';
+  if not dlgSave.Execute then
+    Exit;
+  TExcelExport.ExportToCSV(qryLista, dlgSave.FileName);
+  ShowMessage('Arquivo gerado: ' + dlgSave.FileName);
+end;
+
+end.

@@ -1,0 +1,31 @@
+﻿unit uFrmListaPedidos;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB, Vcl.Grids, Vcl.DBGrids,
+  Vcl.StdCtrls, Vcl.ExtCtrls, MemDS, DBAccess, Uni;
+
+type
+  TFrmListaPedidos = class(TForm)
+    PanelBottom: TPanel;
+    btnExportar: TButton;
+    dbgLista: TDBGrid;
+    dsLista: TDataSource;
+    qryLista: TUniQuery;
+    dlgSave: TSaveDialog;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmListaPedidos: TFrmListaPedidos;
+
+implementation
+
+{$R *.dfm}
+
+end.

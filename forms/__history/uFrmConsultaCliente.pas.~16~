@@ -1,0 +1,62 @@
+﻿unit uFrmConsultaCliente;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Classes,
+  Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls,
+  Vcl.DBGrids, Vcl.ExtCtrls, Data.DB, Uni, uPedidoService, MemDS, DBAccess,
+  Vcl.Grids, Vcl.Buttons;
+
+type
+  TFrmConsultaCliente = class(TForm)
+    PanelTop: TPanel;
+    edtNome: TEdit;
+    Label1: TLabel;
+    dbgClientes: TDBGrid;
+    dsCli: TDataSource;
+    qryCli: TUniQuery;
+    qryCliId: TIntegerField;
+    qryCliNome: TWideStringField;
+    btnBuscar: TBitBtn;
+    procedure btnBuscarClick(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+  private
+    FPedidoService: TPedidoService;
+  public
+    class procedure Execute(APedidoService: TPedidoService);
+  end;
+
+implementation
+
+uses
+  uDmConexao;
+
+{$R *.dfm}
+
+class procedure TFrmConsultaCliente.Execute(APedidoService: TPedidoService);
+var
+  F: TFrmConsultaCliente;
+begin
+  F := TFrmConsultaCliente.Create(Application);
+  try
+    F.FPedidoService := APedidoService;
+    F.ShowModal;
+  finally
+    F.Free;
+  end;
+end;
+
+procedure TFrmConsultaCliente.FormShow(Sender: TObject);
+begin
+  qryCli.Connection := DmConexao.UniConnection;
+  dsCli.DataSet := qryCli;
+  dbgClientes.DataSource := dsCli;
+end;
+
+procedure TFrmConsultaCliente.btnBuscarClick(Sender: TObject);
+begin
+  FPedidoService.ConsultarClientesPorNome(Trim(edtNome.Text), qryCli);
+end;
+
+end.

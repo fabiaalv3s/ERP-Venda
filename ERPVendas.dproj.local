@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+  <Transactions>
+    <Transaction>2026/04/27 23:14:22.234,=C:\Users\Fabia_Alves\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/04/27 23:15:07.147,C:\ERP-VENDAS\ERPVendas.dfm=C:\Users\Fabia_Alves\Documents\Embarcadero\Studio\Projects\Unit1.dfm</Transaction>
+    <Transaction>2026/04/27 23:15:07.147,C:\ERP-VENDAS\ERPVendas.pas=C:\Users\Fabia_Alves\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/04/27 23:15:53.117,C:\ERP-VENDAS\VendasERP.dproj=C:\Users\Fabia_Alves\Documents\Embarcadero\Studio\Projects\Project1.dproj</Transaction>
+    <Transaction>2026/04/27 23:16:24.188,=C:\ERP-VENDAS\Unit1.pas</Transaction>
+    <Transaction>2026/04/27 23:17:05.081,C:\ERP-VENDAS\datamodule\uDmConexao.dfm=C:\ERP-VENDAS\Unit1.dfm</Transaction>
+    <Transaction>2026/04/27 23:17:05.081,C:\ERP-VENDAS\datamodule\uDmConexao.pas=C:\ERP-VENDAS\Unit1.pas</Transaction>
+    <Transaction>2026/04/27 23:17:32.558,C:\ERP-VENDAS\forms\uFrmPedido.pas=C:\ERP-VENDAS\ERPVendas.pas</Transaction>
+    <Transaction>2026/04/27 23:17:32.558,C:\ERP-VENDAS\forms\uFrmPedido.dfm=C:\ERP-VENDAS\ERPVendas.dfm</Transaction>
+    <Transaction>2026/04/27 23:17:40.979,=C:\ERP-VENDAS\Unit2.pas</Transaction>
+    <Transaction>2026/04/27 23:18:03.974,C:\ERP-VENDAS\forms\uFrmSelecionarProduto.dfm=C:\ERP-VENDAS\Unit2.dfm</Transaction>
+    <Transaction>2026/04/27 23:18:03.974,C:\ERP-VENDAS\forms\uFrmSelecionarProduto.pas=C:\ERP-VENDAS\Unit2.pas</Transaction>
+    <Transaction>2026/04/27 23:18:09.938,=C:\ERP-VENDAS\Unit3.pas</Transaction>
+    <Transaction>2026/04/27 23:18:47.091,C:\ERP-VENDAS\forms\uFrmConsultaCliente.dfm=C:\ERP-VENDAS\Unit3.dfm</Transaction>
+    <Transaction>2026/04/27 23:18:47.091,C:\ERP-VENDAS\forms\uFrmConsultaCliente.pas=C:\ERP-VENDAS\Unit3.pas</Transaction>
+    <Transaction>2026/04/27 23:19:04.784,=C:\ERP-VENDAS\Unit4.pas</Transaction>
+    <Transaction>2026/04/27 23:19:39.614,C:\ERP-VENDAS\forms\uFrmListaPedido.pas=C:\ERP-VENDAS\Unit4.pas</Transaction>
+    <Transaction>2026/04/27 23:19:39.614,C:\ERP-VENDAS\forms\uFrmListaPedido.dfm=C:\ERP-VENDAS\Unit4.dfm</Transaction>
+    <Transaction>2026/04/27 23:20:49.456,=C:\ERP-VENDAS\model\uModelCliente.pas</Transaction>
+    <Transaction>2026/04/27 23:20:49.516,=C:\ERP-VENDAS\model\uModelPedido.pas</Transaction>
+    <Transaction>2026/04/27 23:20:49.561,=C:\ERP-VENDAS\model\uModelPedidoItem.pas</Transaction>
+    <Transaction>2026/04/27 23:20:49.656,=C:\ERP-VENDAS\model\uModelProduto.pas</Transaction>
+    <Transaction>2026/04/27 23:20:58.874,=C:\ERP-VENDAS\repository\uClienteRepository.pas</Transaction>
+    <Transaction>2026/04/27 23:20:58.940,=C:\ERP-VENDAS\repository\uPedidoItemRepository.pas</Transaction>
+    <Transaction>2026/04/27 23:20:59.034,=C:\ERP-VENDAS\repository\uPedidoRepository.pas</Transaction>
+    <Transaction>2026/04/27 23:20:59.150,=C:\ERP-VENDAS\repository\uProdutoRepository.pas</Transaction>
+    <Transaction>2026/04/27 23:21:13.204,=C:\ERP-VENDAS\services\uCepService.pas</Transaction>
+    <Transaction>2026/04/27 23:21:13.282,=C:\ERP-VENDAS\services\uPedidoService.pas</Transaction>
+    <Transaction>2026/04/27 23:21:30.348,=C:\ERP-VENDAS\utils\uExcelExport.pas</Transaction>
+    <Transaction>2026/04/27 23:21:30.435,=C:\ERP-VENDAS\utils\uLogger.pas</Transaction>
+    <Transaction>2026/04/27 23:35:37.257,C:\ERP-VENDAS\forms\uFrmListaPedidos.pas=C:\ERP-VENDAS\forms\uFrmListaPedido.pas</Transaction>
+    <Transaction>2026/04/27 23:35:37.257,C:\ERP-VENDAS\forms\uFrmListaPedidos.dfm=C:\ERP-VENDAS\forms\uFrmListaPedido.dfm</Transaction>
+    <Transaction>2026/04/27 23:49:06.415,C:\ERP-VENDAS\ERPVendas.dproj=C:\ERP-VENDAS\VendasERP.dproj</Transaction>
+  </Transactions>
+  <ProjectSortOrder AutoSort="0" SortType="0">
+    <File Path="datamodule"/>
+    <File Path="datamodule\uDmConexao.pas"/>
+    <File Path="datamodule\uDmConexao.dfm"/>
+    <File Path="forms"/>
+    <File Path="forms\uFrmConsultaCliente.pas"/>
+    <File Path="forms\uFrmConsultaCliente.dfm"/>
+    <File Path="forms\uFrmListaPedidos.pas"/>
+    <File Path="forms\uFrmListaPedidos.dfm"/>
+    <File Path="forms\uFrmPedido.pas"/>
+    <File Path="forms\uFrmPedido.dfm"/>
+    <File Path="forms\uFrmSelecionarProduto.pas"/>
+    <File Path="forms\uFrmSelecionarProduto.dfm"/>
+    <File Path="model"/>
+    <File Path="model\uModelCliente.pas"/>
+    <File Path="model\uModelPedido.pas"/>
+    <File Path="model\uModelPedidoItem.pas"/>
+    <File Path="model\uModelProduto.pas"/>
+    <File Path="repository"/>
+    <File Path="repository\uClienteRepository.pas"/>
+    <File Path="repository\uPedidoItemRepository.pas"/>
+    <File Path="repository\uPedidoRepository.pas"/>
+    <File Path="repository\uProdutoRepository.pas"/>
+    <File Path="services"/>
+    <File Path="services\uCepService.pas"/>
+    <File Path="services\uPedidoService.pas"/>
+    <File Path="utils"/>
+    <File Path="utils\uExcelExport.pas"/>
+    <File Path="utils\uLogger.pas"/>
+  </ProjectSortOrder>
+</BorlandProject>

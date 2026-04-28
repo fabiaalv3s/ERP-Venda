@@ -1,0 +1,238 @@
+object FrmSelecionaProduto: TFrmSelecionaProduto
+  Left = 0
+  Top = 0
+  Caption = 'Selecionar Produto'
+  ClientHeight = 371
+  ClientWidth = 576
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Arial'
+  Font.Style = []
+  Position = poScreenCenter
+  OnShow = FormShow
+  TextHeight = 18
+  object Panel10: TPanel
+    Left = 0
+    Top = 0
+    Width = 576
+    Height = 371
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 0
+    ExplicitWidth = 560
+    ExplicitHeight = 380
+    object Label10: TLabel
+      Left = 8
+      Top = 334
+      Width = 81
+      Height = 18
+      Caption = 'Quantidade'
+    end
+    object Label1: TLabel
+      Left = 8
+      Top = 30
+      Width = 192
+      Height = 23
+      Caption = 'Selecione um Produto'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -20
+      Font.Name = 'Arial'
+      Font.Style = []
+      ParentFont = False
+    end
+    object dbgProdutos: TDBGrid
+      Left = 0
+      Top = 80
+      Width = 576
+      Height = 225
+      DataSource = dsProd
+      Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgConfirmDelete, dgCancelOnExit, dgTitleClick, dgTitleHotTrack]
+      ReadOnly = True
+      TabOrder = 0
+      TitleFont.Charset = DEFAULT_CHARSET
+      TitleFont.Color = clWindowText
+      TitleFont.Height = -16
+      TitleFont.Name = 'Arial'
+      TitleFont.Style = []
+      Columns = <
+        item
+          Expanded = False
+          FieldName = 'Id'
+          Title.Alignment = taRightJustify
+          Title.Caption = 'C'#243'd.'
+          Title.Font.Charset = DEFAULT_CHARSET
+          Title.Font.Color = clWindowText
+          Title.Font.Height = -13
+          Title.Font.Name = 'Arial'
+          Title.Font.Style = [fsBold]
+          Width = 66
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'Nome'
+          Title.Font.Charset = DEFAULT_CHARSET
+          Title.Font.Color = clWindowText
+          Title.Font.Height = -13
+          Title.Font.Name = 'Arial'
+          Title.Font.Style = [fsBold]
+          Width = 251
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'Preco'
+          Title.Alignment = taCenter
+          Title.Font.Charset = DEFAULT_CHARSET
+          Title.Font.Color = clWindowText
+          Title.Font.Height = -13
+          Title.Font.Name = 'Arial'
+          Title.Font.Style = [fsBold]
+          Visible = True
+        end
+        item
+          Expanded = False
+          FieldName = 'Estoque'
+          Title.Alignment = taCenter
+          Title.Font.Charset = DEFAULT_CHARSET
+          Title.Font.Color = clWindowText
+          Title.Font.Height = -13
+          Title.Font.Name = 'Arial'
+          Title.Font.Style = [fsBold]
+          Visible = True
+        end>
+    end
+    object seQuantidade: TSpinEdit
+      Left = 112
+      Top = 330
+      Width = 81
+      Height = 28
+      MaxValue = 999999
+      MinValue = 1
+      TabOrder = 1
+      Value = 1
+    end
+    object btnOK: TBitBtn
+      AlignWithMargins = True
+      Left = 376
+      Top = 329
+      Width = 81
+      Height = 30
+      Margins.Left = 8
+      Margins.Top = 2
+      Margins.Right = 4
+      Margins.Bottom = 0
+      Caption = 'OK'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -15
+      Font.Name = 'Arial'
+      Font.Style = [fsBold]
+      Glyph.Data = {
+        36030000424D3603000000000000360000002800000010000000100000000100
+        18000000000000030000120B0000120B00000000000000000000FB00FFFB00FF
+        FB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00
+        FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FF288F6E288F6EFB
+        00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FF
+        FB00FFFB00FF288F6E47F6CB47F6CB288F6EFB00FFFB00FFFB00FFFB00FFFB00
+        FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FF288F6E20EAB820EAB820EAB820
+        EAB8288F6EFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FF
+        288F6E04E0AA04E0AA04E0AA04E0AA04E0AA04E0AA288F6EFB00FFFB00FFFB00
+        FFFB00FFFB00FFFB00FFFB00FF288F6E02E0A902E0A902E0A99AF3DD9AF3DD02
+        E0A902E0A902E0A9288F6EFB00FFFB00FFFB00FFFB00FFFB00FFFB00FF288F6E
+        9EF4DF9EF4DF9EF4DF288F6E288F6E9EF4DF0CE3AE0CE3AE0CE3AE288F6EFB00
+        FFFB00FFFB00FFFB00FFFB00FFFB00FF288F6E288F6E288F6EFB00FFFB00FF28
+        8F6EA5F6E21DE8B61DE8B61DE8B6288F6EFB00FFFB00FFFB00FFFB00FFFB00FF
+        FB00FFFB00FFFB00FFFB00FFFB00FFFB00FF288F6EADF9E631EFC031EFC031EF
+        C0288F6EFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB
+        00FFFB00FF288F6EB5FBEA45F6CA45F6CA45F6CA288F6EFB00FFFB00FFFB00FF
+        FB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FF288F6EBBFDED56FB
+        D356FBD3288F6EFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB
+        00FFFB00FFFB00FFFB00FF288F6EC0FFEFC0FFEF288F6EFB00FFFB00FFFB00FF
+        FB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FF288F
+        6E288F6EFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB
+        00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FF
+        FB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00
+        FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB
+        00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FFFB00FF}
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnOkClick
+    end
+    object btnCancelar: TBitBtn
+      Left = 464
+      Top = 329
+      Width = 109
+      Height = 29
+      Caption = 'Cancelar'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -15
+      Font.Name = 'Arial'
+      Font.Style = [fsBold]
+      Glyph.Data = {
+        36030000424D3603000000000000360000002800000010000000100000000100
+        18000000000000030000120B0000120B00000000000000000000FF00FFFF00FF
+        4442BC3C3CAAFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF0303
+        7B02028CFF00FFFF00FFFF00FF514FC52222C83030C84848B7FF00FFFF00FFFF
+        00FFFF00FFFF00FFFF00FF1010870505A10101A204028DFF00FF5959CA2929D2
+        1717D01616CE3838D15151BFFF00FFFF00FFFF00FFFF00FF2121940E0EA70101
+        A60101A60101A204028D5555C34444DD1C1CDB1B1BD91A1AD53F3FD85757C4FF
+        00FFFF00FF3434A41A1AB30202A80101A60101A602029F020278FF00FF6262CF
+        4C4CE62121E31F1FDF1C1CDA4242DC5656C44848B72A2AC40A0AB60505AE0101
+        A70505A003037BFF00FFFF00FFFF00FF6F6FD85656ED2424E82121E31D1DDD3F
+        3FDA3838D31111C50D0DBC0808B40F0FA90D0D80FF00FFFF00FFFF00FFFF00FF
+        FF00FF7777DD5959EF2626EA2121E41D1DDC1919D41414CB1010C21C1CB71D1D
+        90FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF7676DB5757EC2626EA21
+        21E31C1CDA1717D02828C52B2B9DFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        FF00FFFF00FF8888D97676EE3636ED2424E81E1EDE1919D52929C72B2B9EFF00
+        FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9191D98D8DED6E6EF26363F14F
+        4FEE3636E52121D91616CD1F1FBD1D1D92FF00FFFF00FFFF00FFFF00FFFF00FF
+        9797D79E9EEB8787F57D7DF47272F37777E66D6DE15555E34646D93434CE2B2B
+        B822228FFF00FFFF00FFFF00FF9C9CD4ACACEA9C9CF79494F68A8AF58B8BE776
+        76CA6868C26C6CDA5B5BDE5252D54848CC4141B82F2F91FF00FF9D9DD0B4B4E7
+        AEAEF8A7A7F89F9FF79B9BE68181CBFF00FFFF00FF6262B86B6BD25D5DD75151
+        CE4747C54141B4323293A9A9C7B8B8EFB5B5F9AFAFF8A8A8E58888CCFF00FFFF
+        00FFFF00FFFF00FF5959B06565CB5555CE4B4BC54545BB4343A4FF00FFAAA9C6
+        BABAEEB1B1E48F8FCAFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF5656AD5C5C
+        C54F4FC14D4DAAFF00FFFF00FFFF00FFACABC69898CEFF00FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF00FFFF00FF5050A95858AFFF00FFFF00FF}
+      ParentFont = False
+      TabOrder = 3
+    end
+  end
+  object qryProd: TUniQuery
+    Connection = DmConexao.UniConnection
+    SQL.Strings = (
+      'SELECT * FROM PRODUTOS')
+    Left = 472
+    Top = 176
+    object qryProdId: TIntegerField
+      FieldName = 'Id'
+      ReadOnly = True
+      Required = True
+    end
+    object qryProdNome: TWideStringField
+      FieldName = 'Nome'
+      Required = True
+      Size = 200
+    end
+    object qryProdPreco: TFloatField
+      FieldName = 'Preco'
+      Required = True
+      DisplayFormat = '#,##0.00'
+    end
+    object qryProdEstoque: TIntegerField
+      FieldName = 'Estoque'
+      Required = True
+    end
+  end
+  object dsProd: TDataSource
+    DataSet = qryProd
+    Left = 472
+    Top = 120
+  end
+end

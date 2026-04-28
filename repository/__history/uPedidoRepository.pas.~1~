@@ -1,0 +1,105 @@
+unit uPedidoRepository;
+
+interface
+
+uses
+  Uni, uModelPedido;
+
+type
+  TPedidoRepository = class
+  private
+    FConnection: TUniConnection;
+  public
+    constructor Create(AConnection: TUniConnection);
+    function InserirRascunho(const AClienteId: Integer): Integer;
+    procedure AtualizarTotalEStatus(const APedidoId: Integer; const ATotal: Currency;
+      const AStatus: string);
+    function ObterPedido(const APedidoId: Integer): TPedido;
+    procedure CarregarLista(AQuery: TUniQuery);
+  end;
+
+implementation
+
+uses
+  System.SysUtils;
+
+constructor TPedidoRepository.Create(AConnection: TUniConnection);
+begin
+  inherited Create;
+  FConnection := AConnection;
+end;
+
+function TPedidoRepository.InserirRascunho(const AClienteId: Integer): Integer;
+var
+  Q: TUniQuery;
+begin
+  Q := TUniQuery.Create(nil);
+  try
+    Q.Connection := FConnection;
+    Q.SQL.Text :=
+      'INSERT INTO Pedidos (ClienteId, [Data], Status, Total) ' +
+      'OUTPUT INSERTED.Id VALUES (:ClienteId, SYSUTCDATETIME(), :Status, 0)';
+    Q.ParamByName('ClienteId').AsInteger := AClienteId;
+    Q.ParamByName('Status').AsString := STATUS_RASCUNHO;
+    Q.Open;
+    Result := Q.FieldByName('Id').AsInteger;
+  finally
+    Q.Free;
+  end;
+end;
+
+procedure TPedidoRepository.AtualizarTotalEStatus(const APedidoId: Integer; const ATotal: Currency;
+  const AStatus: string);
+var
+  Q: TUniQuery;
+begin
+  Q := TUniQuery.Create(nil);
+  try
+    Q.Connection := FConnection;
+    Q.SQL.Text :=
+      'UPDATE Pedidos SET Total = :Total, Status = :Status WHERE Id = :Id';
+    Q.ParamByName('Total').AsCurrency := ATotal;
+    Q.ParamByName('Status').AsString := AStatus;
+    Q.ParamByName('Id').AsInteger := APedidoId;
+    Q.Execute;
+  finally
+    Q.Free;
+  end;
+end;
+
+function TPedidoRepository.ObterPedido(const APedidoId: Integer): TPedido;
+var
+  Q: TUniQuery;
+begin
+  FillChar(Result, SizeOf(Result), 0);
+  Q := TUniQuery.Create(nil);
+  try
+    Q.Connection := FConnection;
+    Q.SQL.Text :=
+      'SELECT Id, ClienteId, [Data] AS PedidoData, Status, Total FROM Pedidos WHERE Id = :Id';
+    Q.ParamByName('Id').AsInteger := APedidoId;
+    Q.Open;
+    if not Q.Eof then
+    begin
+      Result.Id := Q.FieldByName('Id').AsInteger;
+      Result.ClienteId := Q.FieldByName('ClienteId').AsInteger;
+      Result.DataPedido := Q.FieldByName('PedidoData').AsDateTime;
+      Result.Status := Q.FieldByName('Status').AsString;
+      Result.Total := Q.FieldByName('Total').AsCurrency;
+    end;
+  finally
+    Q.Free;
+  end;
+end;
+
+procedure TPedidoRepository.CarregarLista(AQuery: TUniQuery);
+begin
+  AQuery.Close;
+  AQuery.Connection := FConnection;
+  AQuery.SQL.Text :=
+    'SELECT p.Id, c.Nome AS ClienteNome, p.[Data], p.Status, p.Total ' +
+    'FROM Pedidos p INNER JOIN Clientes c ON c.Id = p.ClienteId ORDER BY p.Id DESC';
+  AQuery.Open;
+end;
+
+end.
